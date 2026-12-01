@@ -164,15 +164,14 @@ namespace SFS
 			go.AddComponent<SFS.World.WorldUILayout>();
 		}
 
-		// 竖屏弹窗适配：各场景加载后幂等挂载 DialogFitLayout（随场景销毁，重建幂等）
+		// 竖屏弹窗适配：挂在 VideoSettingsPC 自身（Base_PC 常驻对象）上，
+		// 跨场景持续生效，不受场景卸载或 FindObjectOfType 时序竞争影响；幂等。
 		private void EnsureDialogFitLayout()
 		{
-			if (FindObjectOfType<DialogFitLayout>() != null)
+			if (GetComponent<DialogFitLayout>() == null)
 			{
-				return;
+				gameObject.AddComponent<DialogFitLayout>();
 			}
-			GameObject go = new GameObject("Dialog Fit Layout");
-			go.AddComponent<DialogFitLayout>();
 		}
 
 		// 主菜单大标题（GO13 "Title"，锚(0.5,0.81)，基准 1042×307 scale 1.25×1.3）
